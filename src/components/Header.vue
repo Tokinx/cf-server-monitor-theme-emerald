@@ -6,14 +6,14 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { DataTooltip } from '@/components/ui/data-tooltip'
 import { useAppStore } from '@/stores/app'
-import { buildAdminUrl, getApiAssetUrl } from '@/utils/api'
+import { buildAdminUrl, getSiteFaviconUrl } from '@/utils/api'
 
 const router = useRouter()
 const appStore = useAppStore()
 
 const isScrolled = inject<ReturnType<typeof ref<boolean>>>('isScrolled', ref(false))
 
-const siteFavicon = ref(getApiAssetUrl('favicon.ico'))
+const siteFavicon = ref(getSiteFaviconUrl())
 
 const actionButtons = computed(() => {
   const buttons = [

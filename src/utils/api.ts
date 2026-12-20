@@ -542,6 +542,16 @@ export function getApiAssetUrl(path: string, apiIndex = 0): string {
   return base ? `${normalizeBase(base)}/${cleanPath}` : `/${cleanPath}`
 }
 
+/** 优先沿用后端注入到 HTML 的站点 Favicon，回退到同源默认图标。 */
+export function getSiteFaviconUrl(): string {
+  if (typeof document !== 'undefined') {
+    const href = document.querySelector<HTMLLinkElement>('link[rel~="icon"]')?.getAttribute('href')?.trim()
+    if (href)
+      return href
+  }
+  return getApiAssetUrl('favicon.ico')
+}
+
 export function hasMultipleApiBases(): boolean {
   return getApiBases().length > 1
 }

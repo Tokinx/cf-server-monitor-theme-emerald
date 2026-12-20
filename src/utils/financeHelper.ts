@@ -64,6 +64,7 @@ const CACHE_KEY = 'csm_emerald_finance_exchange_rates_cny_v1'
 const MS_PER_DAY = 24 * 60 * 60 * 1000
 const MONTH_DAYS = 30
 const LONG_TERM_YEARS = 100
+const ISO_CURRENCY_CODE_REGEX = /^[a-z]{3}$/i
 
 export const DEFAULT_EXCHANGE_RATES = Object.fromEntries(
   Object.entries(FINANCE_CURRENCY_CONFIG).map(([currency, config]) => [currency, config.rate]),
@@ -179,7 +180,7 @@ export function getCurrencyDisplaySymbol(currency: string | null | undefined): s
     return '¥'
 
   // Non-ISO wire symbols from CF Server Monitor — show as returned.
-  if (!/^[A-Za-z]{3}$/.test(raw))
+  if (!ISO_CURRENCY_CODE_REGEX.test(raw))
     return raw
 
   return CURRENCY_SYMBOLS[normalizeCurrency(raw)] ?? raw

@@ -16,7 +16,6 @@ import { useAppStore } from '@/stores/app'
 import { useNodesStore } from '@/stores/nodes'
 import { DEFAULT_CHART_TIME_RANGE, getAvailableChartTimeRanges } from '@/utils/chartTimeRange'
 import { formatBytes, formatBytesSplit } from '@/utils/helper'
-import { fillMissingTimePoints } from '@/utils/recordHelper'
 import { getSharedRpc } from '@/utils/rpc'
 import '@/utils/echarts' // 共享 ECharts 配置
 
@@ -270,23 +269,8 @@ async function fetchData() {
 // ==================== 数据处理 ====================
 
 const chartData = computed(() => {
-  const data = statusToRecordFormat(remoteData.value)
-  if (!data.length)
-    return []
-
-  if (isRealtime.value) {
-    return data
-  }
-
-  const hours = selectedHours.value
-  const minute = 60
-  const hour = minute * 60
-
-  // 7D 长档位用 1 小时网格，其余历史档位用 15 分钟网格
-  const intervalSec = hours > 120 ? hour : minute * 15
-  const maxGap = hours > 120 ? hour * 2 : minute * 30
-
-  return fillMissingTimePoints(data, intervalSec, hours * 3600, maxGap)
+  // 1 小时以上历史由后端按 long_history_points 采样；再次套固定网格会重复或丢失 60/180/240 档数据。
+  return statusToRecordFormat(remoteData.value)
 })
 
 const latestStatus = computed(() => {
